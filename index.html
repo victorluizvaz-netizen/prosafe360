@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prosafe 360 — Segurança do Trabalho para ISPs, Obras e Terceirização</title>
+<meta name="description" content="Consultoria SST especializada para provedores ISP, construtoras e terceirizadoras. PGR, PCMSO, NR-10, NR-35 e defesa técnica em todo o Brasil.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prosafe 360 — Segurança do Trabalho para ISPs, Obras e Terceirização">
+<meta property="og:description" content="Consultoria SST especializada para provedores ISP, construtoras e terceirizadoras. PGR, PCMSO, NR-10, NR-35 e defesa técnica em todo o Brasil.">
+<meta property="og:url" content="https://prosafe360.com.br">
+<meta property="og:image" content="https://prosafe360.com.br/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prosafe 360 — Segurança do Trabalho Especializada">
+<meta name="twitter:description" content="PGR, PCMSO, NR-10, NR-35 e defesa técnica para ISPs, construtoras e terceirizadoras em todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:    #F5F2EB;
+  --cream-d:  #EAE5D9;
+  --white:    #FFFFFF;
+  --ink:      #141414;
+  --ink-2:    #2E2E2E;
+  --ink-3:    #4A4A4A;
+  --muted:    #7A7A7A;
+  --line:     #D6D1C8;
+  --forest:   #1A5738;
+  --forest-l: #246B47;
+  --forest-bg:#ECF4EF;
+  --forest-d: #113B26;
+  --amber:    #9B620A;
+  --amber-l:  #BC7E2A;
+  --amber-bg: #FEF3DC;
+  --amber-bd: #E0B96A;
+  --red-l:    #DC2626;
+  --s1: 0 1px 4px rgba(20,20,20,.05),0 4px 14px rgba(20,20,20,.04);
+  --s2: 0 6px 24px rgba(20,20,20,.09),0 2px 7px rgba(20,20,20,.04);
+  --s3: 0 16px 50px rgba(20,20,20,.14),0 4px 14px rgba(20,20,20,.06);
+  --ease: cubic-bezier(.25,.46,.45,.94);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:var(--white);color:var(--ink);
+  line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{touch-action:manipulation}
+
+/* ── SKIP ── */
+.skip{
+  position:absolute;top:-60px;left:1rem;z-index:9999;
+  background:var(--forest);color:#fff;padding:.5rem 1rem;
+  border-radius:0 0 6px 6px;font-size:.85rem;text-decoration:none;
+  transition:top .2s;
+}
+.skip:focus{top:0}
+*:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:3px}
+
+/* ── SCROLL REVEAL ── */
+[data-reveal]{
+  opacity:0;
+  transition:opacity .65s var(--ease),transform .65s var(--ease);
+}
+[data-reveal="up"]   {transform:translateY(32px)}
+[data-reveal="left"] {transform:translateX(-32px)}
+[data-reveal="right"]{transform:translateX(32px)}
+[data-reveal="scale"]{transform:scale(.93)}
+[data-reveal].visible{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.1s}
+[data-delay="2"]{transition-delay:.2s}
+[data-delay="3"]{transition-delay:.3s}
+[data-delay="4"]{transition-delay:.4s}
+[data-delay="5"]{transition-delay:.5s}
+@media(prefers-reduced-motion:reduce){
+  [data-reveal],[data-reveal].visible{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ── FLOAT KEYFRAMES ── */
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes floatC{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){
+  .fc,.hero-tag-dot{animation:none!important}
+}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,242,235,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5.5%;height:68px;
+}
+.nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.nav-logo-n{font-family:'DM Serif Display',serif;font-size:1.18rem;color:var(--ink);letter-spacing:-.2px}
+.nav-logo-num{font-family:'DM Serif Display',serif;font-size:1.18rem;color:var(--forest)}
+.nav-div{width:1px;height:18px;background:var(--line);margin:0 1.5rem;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{color:var(--ink-3);font-size:.875rem;text-decoration:none;font-weight:500;transition:color .18s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{
+  background:var(--forest);color:#fff;
+  padding:.5rem 1.2rem;border-radius:6px;
+  font-size:.84rem;font-weight:600;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;
+  transition:background .2s,transform .18s;cursor:pointer;flex-shrink:0;
+}
+.nav-cta:hover{background:var(--forest-l);transform:translateY(-1px)}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  width:44px;height:44px;background:none;border:none;
+  cursor:pointer;padding:10px;border-radius:6px;
+}
+.hamburger span{display:block;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .22s var(--ease),opacity .22s}
+.hamburger[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger[aria-expanded=true] span:nth-child(2){opacity:0}
+.hamburger[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mob-nav{
+  display:none;position:fixed;top:68px;inset:68px 0 0 0;
+  background:var(--cream);z-index:99;padding:2rem 5.5%;flex-direction:column;
+  border-top:1px solid var(--line);overflow-y:auto;
+}
+.mob-nav.open{display:flex}
+.mob-nav a{color:var(--ink-3);font-size:1rem;text-decoration:none;padding:.9rem 0;border-bottom:1px solid var(--line);font-weight:500;transition:color .15s}
+.mob-nav a:hover{color:var(--ink)}
+.mob-nav .nav-cta{margin-top:1.5rem;justify-content:center;border-radius:8px;padding:.9rem}
+
+/* ── HERO ── */
+.hero{
+  background:var(--cream);
+  padding:5.5rem 5.5% 5rem;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 400px;
+  gap:3rem;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.7rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--forest);margin-bottom:2rem;
+}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1.5px;background:var(--forest)}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--forest);animation:pulse 2.4s ease-in-out infinite}
+h1{
+  font-family:'DM Serif Display',serif;font-weight:400;
+  font-size:clamp(2.4rem,4.5vw,4rem);
+  line-height:1.07;letter-spacing:-.3px;color:var(--ink);margin-bottom:0;
+}
+h1 em{font-style:italic;color:var(--forest)}
+.hero-rule{width:100%;height:1px;background:var(--line);margin:2.4rem 0}
+.hero-sub{font-size:1rem;color:var(--ink-3);line-height:1.9;max-width:440px;font-weight:300;margin-bottom:2rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-bottom:2.5rem}
+.btn-primary{
+  background:var(--forest);color:#fff;
+  padding:.88rem 1.65rem;border-radius:6px;font-weight:600;font-size:.9rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  transition:background .2s,transform .2s;cursor:pointer;
+}
+.btn-primary:hover{background:var(--forest-l);transform:translateY(-2px)}
+.btn-ghost{
+  color:var(--forest);font-size:.875rem;font-weight:500;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  padding:.5rem 0;min-height:44px;transition:gap .2s;
+}
+.btn-ghost:hover{gap:10px}
+.hero-proof{
+  display:flex;gap:2rem;flex-wrap:wrap;
+}
+.pf{display:flex;flex-direction:column;gap:3px}
+.pf-n{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--ink);line-height:1}
+.pf-l{font-size:.66rem;color:var(--muted);letter-spacing:.3px}
+.pf-sep{width:1px;background:var(--line);align-self:stretch}
+
+/* ── FLOATING CARDS ── */
+.hero-visual{position:relative;height:360px}
+.fc{
+  position:absolute;background:var(--white);border-radius:14px;
+  box-shadow:var(--s3);border:1px solid var(--line);
+  padding:1rem 1.2rem;display:flex;align-items:flex-start;gap:.75rem;
+}
+.fc-1{
+  top:0;right:0;width:230px;
+  animation:floatA 5s ease-in-out infinite;
+}
+.fc-2{
+  top:110px;right:30px;width:210px;
+  animation:floatB 6.5s ease-in-out infinite;animation-delay:.8s;
+}
+.fc-3{
+  top:220px;right:10px;width:240px;
+  animation:floatC 5.8s ease-in-out infinite;animation-delay:1.4s;
+}
+.fc-ico{
+  width:36px;height:36px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.fc-ico.amber{background:var(--amber-bg)}
+.fc-ico.red{background:#FEF2F2}
+.fc-ico.green{background:var(--forest-bg)}
+.fc-title{font-size:.8rem;font-weight:600;color:var(--ink);line-height:1.3}
+.fc-sub{font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.fc-val{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--red-l);line-height:1}
+
+/* ── ALERTA ── */
+.alerta{
+  background:var(--amber-bg);border-bottom:1px solid var(--amber-bd);
+  padding:.88rem 5.5%;display:flex;align-items:flex-start;gap:10px;
+}
+.alerta p{font-size:.84rem;color:var(--ink-3);line-height:1.6}
+.alerta strong{color:var(--amber);font-weight:600}
+
+/* ── SECTION SHARED ── */
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.75rem;
+}
+.sec-label-g{color:var(--forest);opacity:.85}
+.sec-label-w{color:rgba(255,255,255,.35)}
+h2{
+  font-family:'DM Serif Display',serif;font-weight:400;
+  font-size:clamp(1.9rem,3vw,2.8rem);
+  line-height:1.1;letter-spacing:-.2px;color:var(--ink);
+}
+h2 em{font-style:italic}
+.sec-sub{font-size:.92rem;color:var(--muted);line-height:1.8;max-width:500px;margin-top:.6rem}
+.sec-hd{margin-bottom:3.5rem}
+
+/* ── RISCOS ── */
+.riscos{background:var(--ink);padding:5.5rem 5.5%}
+.riscos .sec-label{color:rgba(255,255,255,.25)}
+.riscos h2{color:#fff;margin-bottom:.5rem}
+.riscos .sec-sub{color:rgba(255,255,255,.32);margin-bottom:3rem}
+.riscos-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden;
+}
+.risco{
+  background:var(--ink);padding:2.2rem 1.8rem;
+  display:flex;flex-direction:column;gap:.8rem;
+  transition:background .2s var(--ease);
+}
+.risco:hover{background:var(--ink-2)}
+.risco-tag{
+  display:inline-block;font-size:.63rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:.2rem .6rem;border-radius:4px;width:fit-content;
+}
+.risco-tag.a{background:rgba(188,126,42,.14);color:var(--amber-l);border:1px solid rgba(188,126,42,.18)}
+.risco-tag.w{background:rgba(255,255,255,.05);color:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.07)}
+.risco-tag.r{background:rgba(239,68,68,.1);color:#F87171;border:1px solid rgba(239,68,68,.14)}
+.risco-n{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(2rem,3.2vw,3rem);color:#fff;line-height:1}
+.risco-n.a{color:var(--amber-l)}
+.risco-n.r{color:#F87171}
+.risco p{font-size:.82rem;color:rgba(255,255,255,.35);line-height:1.65}
+
+/* ── PROCESSO ── */
+.processo{padding:6rem 5.5%;background:var(--white)}
+.processo-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem}
+.step{display:flex;flex-direction:column;gap:1.2rem}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.2rem;height:2.2rem;border-radius:50%;
+  border:1.5px solid var(--forest);
+  font-family:'DM Serif Display',serif;font-size:.95rem;color:var(--forest);background:var(--white);
+}
+.step h3{font-family:'DM Serif Display',serif;font-size:1.22rem;font-weight:400;color:var(--ink)}
+.step p{font-size:.875rem;color:var(--muted);line-height:1.8}
+
+/* ── SETORES TABS ── */
+.setores{padding:6rem 5.5%;background:var(--cream);border-top:1px solid var(--line)}
+.tab-list{
+  display:flex;margin-top:2.5rem;margin-bottom:2.8rem;
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  background:var(--white);width:fit-content;
+}
+[role=tab]{
+  background:none;border:none;cursor:pointer;
+  padding:.72rem 1.65rem;font-size:.875rem;font-weight:500;
+  color:var(--muted);font-family:'DM Sans',sans-serif;
+  transition:background .18s,color .18s;min-height:44px;white-space:nowrap;
+}
+[role=tab]:not(:last-child){border-right:1px solid var(--line)}
+[role=tab][aria-selected=true]{background:var(--forest);color:#fff}
+[role=tab]:not([aria-selected=true]):hover{background:var(--cream-d);color:var(--ink)}
+[role=tabpanel]{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+[role=tabpanel][hidden]{display:none}
+.tab-ico{width:52px;height:52px;border-radius:12px;background:var(--forest-bg);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.tab-text h3{font-family:'DM Serif Display',serif;font-size:1.7rem;font-weight:400;color:var(--ink);margin-bottom:.8rem}
+.tab-text p{font-size:.92rem;color:var(--ink-3);line-height:1.85;margin-bottom:1.5rem}
+.tab-features{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.tab-features li{display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;color:var(--ink-3);line-height:1.5}
+.tf-chk{color:var(--forest);flex-shrink:0;margin-top:2px}
+.tab-vis{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:2rem;display:flex;flex-direction:column}
+.tv-row{padding:1.2rem 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.3rem}
+.tv-row:first-child{padding-top:0}
+.tv-row:last-child{border-bottom:none;padding-bottom:0}
+.tv-n{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--forest);line-height:1}
+.tv-l{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* ── PLANOS ── */
+.planos{padding:6rem 5.5%;background:var(--white)}
+.planos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.plano{
+  background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:2rem;
+  display:flex;flex-direction:column;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+}
+.plano:hover{transform:translateY(-4px);box-shadow:var(--s2)}
+.plano.dest{border-color:var(--forest);background:var(--forest-bg)}
+.plano.dest:hover{box-shadow:0 8px 32px rgba(26,87,56,.14)}
+.plano-lbl{
+  font-size:.63rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--forest);background:rgba(26,87,56,.1);border:1px solid rgba(26,87,56,.18);
+  padding:.2rem .7rem;border-radius:4px;width:fit-content;margin-bottom:1.2rem;
+}
+.plano.dest .plano-lbl{background:rgba(26,87,56,.18)}
+.plano h3{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;color:var(--ink);margin-bottom:.4rem}
+.plano-desc{font-size:.84rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.65}
+.plano-list{list-style:none;display:flex;flex-direction:column;gap:.7rem;flex:1;margin-bottom:1.8rem}
+.plano-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.875rem;color:var(--ink-3);line-height:1.5}
+.p-chk{color:var(--forest);flex-shrink:0;margin-top:2px}
+.plano-btn{
+  display:flex;align-items:center;justify-content:center;
+  padding:.8rem;border-radius:7px;text-decoration:none;
+  font-size:.875rem;font-weight:600;min-height:48px;
+  border:1.5px solid var(--line);color:var(--ink);background:var(--white);
+  transition:background .18s,border-color .18s,color .18s,transform .18s;cursor:pointer;
+}
+.plano-btn:hover{background:var(--cream);border-color:var(--forest);color:var(--forest);transform:translateY(-1px)}
+.dest .plano-btn{background:var(--forest);color:#fff;border-color:transparent}
+.dest .plano-btn:hover{background:var(--forest-l)}
+
+/* ── ESPECIALISTA ── */
+.especialista{padding:6rem 5.5%;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.esp-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.esp-photo-wrap{border-radius:14px;overflow:hidden;box-shadow:var(--s2);position:relative}
+.esp-photo-wrap img{width:100%;height:430px;object-fit:cover;filter:brightness(.9) saturate(.8)}
+.esp-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(20,20,20,.72),transparent);
+  padding:2rem 1.5rem 1.5rem;
+}
+.esp-caption-name{font-family:'DM Serif Display',serif;font-size:.95rem;color:#fff}
+.esp-caption-role{font-size:.74rem;color:rgba(255,255,255,.6);margin-top:2px}
+.esp-body h2{margin-bottom:1.2rem}
+.esp-body h2 em{color:var(--forest)}
+.esp-body p{font-size:.92rem;color:var(--ink-3);line-height:1.9;margin-bottom:.9rem}
+.esp-quote{border-left:2px solid var(--forest);padding:.9rem 1.2rem;margin:1.5rem 0}
+.esp-quote p{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.05rem;color:var(--ink-2);line-height:1.65}
+.esp-list{list-style:none;display:flex;flex-direction:column}
+.esp-list li{
+  display:flex;align-items:flex-start;gap:.7rem;font-size:.875rem;color:var(--muted);line-height:1.6;
+  padding:.5rem 0;border-bottom:1px solid var(--line);
+}
+.esp-list li:last-child{border-bottom:none}
+.esp-chk{color:var(--forest);flex-shrink:0;margin-top:2px}
+
+/* ── VIDEO ── */
+.video-sec{padding:6rem 5.5%;background:var(--forest-d,#113B26)}
+.video-sec .sec-label{color:rgba(255,255,255,.3)}
+.video-sec h2{color:#fff;margin-bottom:.5rem}
+.video-sec .sec-sub{color:rgba(255,255,255,.42);margin-bottom:3rem}
+.vid-container{
+  position:relative;border-radius:16px;overflow:hidden;
+  aspect-ratio:16/9;background:#000;box-shadow:var(--s3);
+  max-width:900px;margin:0 auto;cursor:pointer;
+}
+.vid-thumb{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transition:opacity .4s;
+}
+.vid-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+.vid-overlay{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  text-align:center;padding:1rem;
+}
+.play-btn{
+  width:72px;height:72px;border-radius:50%;
+  background:rgba(255,255,255,.95);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s var(--ease),box-shadow .25s;
+  box-shadow:0 8px 32px rgba(0,0,0,.35);
+  flex-shrink:0;
+}
+.play-btn:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.vid-meta{max-width:480px}
+.vid-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:#fff;line-height:1.4;font-style:italic}
+.vid-dur{font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.4rem}
+.vid-frame-wrap{
+  display:none;position:absolute;inset:0;
+}
+.vid-frame-wrap iframe{width:100%;height:100%;border:none}
+
+/* ── DEPOIMENTOS CARROSSEL ── */
+.depoimentos{padding:6rem 5.5%;background:var(--white)}
+.dep-carousel-wrap{margin-top:3.5rem;position:relative;overflow:hidden;border-radius:16px}
+.dep-track{display:flex;transition:transform .55s var(--ease)}
+.dep-slide{
+  min-width:100%;padding:3rem 3.5rem;
+  background:var(--cream);border:1px solid var(--line);border-radius:16px;
+  display:flex;flex-direction:column;gap:2rem;
+}
+.dep-slide-inner{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:start}
+.dep-qmark{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:5rem;color:var(--forest);line-height:.8;opacity:.2;flex-shrink:0;
+}
+.dep-quote-text{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:1.2rem;color:var(--ink-2);line-height:1.7;
+}
+.dep-author{display:flex;align-items:center;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.dep-av{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--forest-bg);border:1px solid rgba(26,87,56,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Serif Display',serif;font-size:.8rem;color:var(--forest);flex-shrink:0;
+}
+.dep-name{font-size:.88rem;font-weight:600;color:var(--ink)}
+.dep-role{font-size:.76rem;color:var(--muted)}
+.dep-controls{
+  display:flex;align-items:center;justify-content:center;
+  gap:1.5rem;margin-top:2rem;
+}
+.dep-arr{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--white);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s,border-color .18s;
+}
+.dep-arr:hover{background:var(--cream);border-color:var(--forest)}
+.dep-dots{display:flex;gap:.5rem;align-items:center}
+.dep-dot{
+  width:8px;height:8px;border-radius:50%;border:none;
+  background:var(--line);cursor:pointer;padding:0;
+  transition:background .25s,transform .25s;
+}
+.dep-dot.active{background:var(--forest);transform:scale(1.3)}
+
+/* ── SERVIÇOS ── */
+.servicos{padding:6rem 5.5%;background:var(--cream);border-top:1px solid var(--line)}
+.sv-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:3.5rem;
+}
+.sv{background:var(--white);padding:1.7rem 2rem;display:flex;gap:1.2rem;align-items:flex-start;transition:background .18s}
+.sv:hover{background:var(--cream)}
+.sv-n{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.5rem;color:var(--cream-d);line-height:1;flex-shrink:0;transition:color .18s}
+.sv:hover .sv-n{color:var(--forest-bg)}
+.sv h3{font-family:'DM Serif Display',serif;font-size:.97rem;font-weight:400;color:var(--ink);margin-bottom:.3rem}
+.sv p{font-size:.82rem;color:var(--muted);line-height:1.68}
+
+/* ── CTA ── */
+.cta{padding:7rem 5.5%;background:var(--forest);position:relative;overflow:hidden}
+.cta::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 80% at 100% 0%,rgba(255,255,255,.05) 0%,transparent 55%);
+}
+.cta-inner{position:relative;max-width:640px}
+.cta h2{color:#fff;font-size:clamp(2rem,3.5vw,3.2rem);margin-bottom:1rem}
+.cta p{font-size:.95rem;color:rgba(255,255,255,.55);max-width:440px;margin-bottom:2.5rem;line-height:1.9}
+.cta-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-white{
+  background:#fff;color:var(--forest);
+  padding:1rem 2rem;border-radius:7px;font-weight:700;font-size:.9rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:52px;
+  transition:background .2s,transform .2s,box-shadow .2s;cursor:pointer;
+}
+.btn-white:hover{background:var(--cream);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.btn-ghost-w{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);
+  padding:1rem 1.6rem;border-radius:7px;font-weight:500;font-size:.9rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:52px;
+  transition:background .2s,border-color .2s,transform .2s;cursor:pointer;
+}
+.btn-ghost-w:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.cta-note{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.25);font-size:.74rem;margin-top:1.8rem}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:1.8rem 5.5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{display:flex;align-items:center;text-decoration:none}
+.footer-logo-n{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff}
+.footer-logo-num{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--forest-bg)}
+footer p{font-size:.73rem;color:rgba(255,255,255,.22)}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.footer-links a{font-size:.73rem;color:rgba(255,255,255,.26);text-decoration:none;transition:color .18s}
+.footer-links a:hover{color:rgba(255,255,255,.65)}
+
+/* ── WPP FLOAT ── */
+.wpp{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;
+  width:52px;height:52px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(37,211,102,.38);text-decoration:none;
+  transition:transform .2s var(--ease),box-shadow .2s;
+}
+.wpp:hover{transform:scale(1.1);box-shadow:0 8px 24px rgba(37,211,102,.52)}
+.wpp-pulse{
+  position:absolute;top:-2px;right:-2px;
+  width:12px;height:12px;border-radius:50%;background:#22c55e;
+  border:2px solid #fff;
+}
+
+/* ── TOAST NOTIF ── */
+.toast{
+  position:fixed;bottom:5.5rem;right:1.5rem;z-index:300;
+  background:var(--white);border:1px solid var(--line);border-radius:12px;
+  padding:.85rem 1rem;box-shadow:var(--s3);
+  display:flex;align-items:center;gap:.75rem;
+  max-width:290px;
+  transform:translateY(20px);opacity:0;
+  transition:transform .4s var(--ease),opacity .4s;
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast-ico{
+  width:34px;height:34px;border-radius:8px;background:var(--forest-bg);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.toast-body{flex:1}
+.toast-body strong{display:block;font-size:.78rem;color:var(--ink);font-weight:600}
+.toast-body span{font-size:.72rem;color:var(--muted)}
+.toast-close{
+  background:none;border:none;cursor:pointer;
+  color:var(--muted);font-size:1rem;padding:.25rem;line-height:1;
+  min-width:24px;min-height:24px;display:flex;align-items:center;justify-content:center;
+}
+
+/* ── FAQ ── */
+.faq{padding:6rem 5.5%;background:var(--white)}
+.faq-list{margin-top:3.5rem;max-width:740px}
+.faq-item{
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-btn{
+  width:100%;background:none;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  padding:1.4rem 0;text-align:left;font-family:'DM Sans',sans-serif;
+  min-height:60px;
+}
+.faq-q{font-size:.95rem;font-weight:500;color:var(--ink);line-height:1.45;flex:1}
+.faq-icon{
+  width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .2s,border-color .2s,transform .3s var(--ease);
+  color:var(--muted);
+}
+.faq-btn[aria-expanded=true] .faq-icon{
+  background:var(--forest);border-color:var(--forest);color:#fff;
+  transform:rotate(45deg);
+}
+.faq-body{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .32s var(--ease);
+}
+.faq-body.open{grid-template-rows:1fr}
+.faq-inner{overflow:hidden}
+.faq-inner p{font-size:.875rem;color:var(--muted);line-height:1.85;padding-bottom:1.4rem}
+.faq-inner strong{color:var(--ink)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hamburger{display:flex}
+  .nav-links,.nav-div{display:none}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .riscos-grid{grid-template-columns:1fr 1fr}
+  .processo-steps{grid-template-columns:1fr 1fr}
+  [role=tabpanel]{grid-template-columns:1fr}
+  .tab-vis{display:none}
+  .planos-grid{grid-template-columns:1fr 1fr}
+  .esp-grid{grid-template-columns:1fr}
+  .dep-slide-inner{grid-template-columns:1fr}
+  .dep-qmark{display:none}
+}
+@media(max-width:640px){
+  h1{font-size:2.3rem}
+  .riscos-grid,.processo-steps,.planos-grid,.sv-grid{grid-template-columns:1fr}
+  .sv-grid{background:none;border:none;gap:1rem}
+  .sv{border:1px solid var(--line);border-radius:10px}
+  .hero-proof{gap:1.2rem}
+  .hero-actions{flex-direction:column}
+  .btn-primary{width:100%;justify-content:center}
+  .tab-list{width:100%;overflow-x:auto}
+  .cta-btns{flex-direction:column}
+  .cta-btns a{width:100%;max-width:320px;justify-content:center}
+  .dep-slide{padding:2rem 1.5rem}
+  .video-sec{padding:4rem 5.5%}
+  .toast{max-width:calc(100vw - 3rem);bottom:5.5rem}
+  .faq-list{max-width:100%}
+  .faq-q{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Pular para o conteúdo</a>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/5500000000000" class="wpp" aria-label="Falar pelo WhatsApp" target="_blank" rel="noopener">
+  <div class="wpp-pulse" aria-hidden="true"></div>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Toast notificação de prova social -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <div class="toast-ico" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <div class="toast-body">
+    <strong>Carlos M. — Campinas</strong>
+    <span>acabou de contratar o Plano Profissional</span>
+  </div>
+  <button class="toast-close" id="toast-close" aria-label="Fechar notificação">×</button>
+</div>
+
+<!-- NAV -->
+<header>
+<nav class="nav" aria-label="Navegação principal">
+  <a href="#" class="nav-logo" aria-label="Prosafe 360 — início">
+    <span class="nav-logo-n">Prosafe</span>
+    <span class="nav-logo-num">&thinsp;360</span>
+  </a>
+  <div class="nav-div" aria-hidden="true"></div>
+  <ul class="nav-links" role="list">
+    <li><a href="#setores">Setores</a></li>
+    <li><a href="#como">Como funciona</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#video">Vídeo</a></li>
+    <li><a href="#especialista">Especialista</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Diagnóstico gratuito</a>
+  <button class="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mob-nav">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<nav id="mob-nav" class="mob-nav" aria-label="Menu mobile" aria-hidden="true">
+  <a href="#setores">Setores</a>
+  <a href="#como">Como funciona</a>
+  <a href="#planos">Planos</a>
+  <a href="#video">Vídeo</a>
+  <a href="#especialista">Especialista</a>
+  <a href="#faq">FAQ</a>
+  <a href="#cta" class="nav-cta">Diagnóstico gratuito</a>
+</nav>
+</header>
+
+<main id="main">
+
+<!-- ══ HERO ══ -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="hero-tag-dot" aria-hidden="true"></span>
+        Consultoria em Segurança do Trabalho
+      </div>
+      <h1 id="hero-h1">
+        Documentação SST que você<br>
+        pode provar numa fiscalização.<br>
+        <em>Sem improviso.</em>
+      </h1>
+      <div class="hero-rule" style="width:100%;height:1px;background:var(--line);margin:2.4rem 0" aria-hidden="true"></div>
+      <p class="hero-sub">Para provedores ISP, construtoras e empresas de terceirização que operam em altura, redes elétricas e campo. Gestão ativa, treinamentos reais e defesa técnica em todo o Brasil.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary" aria-label="Solicitar diagnóstico gratuito de SST">
+          Diagnóstico gratuito
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://wa.me/5500000000000" class="btn-ghost" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+          WhatsApp
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-proof" aria-label="Credenciais da Prosafe 360">
+        <div class="pf"><span class="pf-n">20+</span><span class="pf-l">anos em campo</span></div>
+        <div class="pf-sep" aria-hidden="true"></div>
+        <div class="pf"><span class="pf-n">3</span><span class="pf-l">setores atendidos</span></div>
+        <div class="pf-sep" aria-hidden="true"></div>
+        <div class="pf"><span class="pf-n">BR</span><span class="pf-l">todo o Brasil</span></div>
+      </div>
+    </div>
+
+    <!-- Floating visual cards (decorative) -->
+    <div class="hero-visual" aria-hidden="true">
+      <!-- Card 1: alerta fiscal -->
+      <div class="fc fc-1">
+        <div class="fc-ico amber">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <div class="fc-title">Fiscalização MTE — ativa</div>
+          <div class="fc-sub">São Paulo · mai 2025</div>
+        </div>
+      </div>
+      <!-- Card 2: multa -->
+      <div class="fc fc-2">
+        <div class="fc-ico red">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red-l)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div>
+          <div class="fc-val">R$ 6.674</div>
+          <div class="fc-sub">por trabalhador sem NR-35</div>
+        </div>
+      </div>
+      <!-- Card 3: regularizado -->
+      <div class="fc fc-3">
+        <div class="fc-ico green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <div class="fc-title">Documentação regularizada</div>
+          <div class="fc-sub">PGR · PCMSO · NR-35 · NR-10</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTA -->
+<div class="alerta" role="alert">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  <p><strong>Atenção:</strong> O MTE intensificou fiscalizações em 2025. PGR, NR-35 e NR-10 desatualizados geram multas automáticas no eSocial. Saiba agora em que situação está a sua empresa.</p>
+</div>
+
+<!-- ══ RISCOS ══ -->
+<section class="riscos" id="riscos" aria-labelledby="riscos-h2">
+  <div class="sec-hd">
+    <div class="sec-label">O custo de não agir</div>
+    <h2 id="riscos-h2" style="color:#fff">Quanto você está<br>arriscando agora?</h2>
+    <p class="sec-sub">Cada mês sem documentação em dia é passivo acumulado. Veja o que uma fiscalização ou acidente pode custar.</p>
+  </div>
+  <div class="riscos-grid" role="list">
+    <div class="risco" role="listitem" data-reveal="up" data-delay="1">
+      <span class="risco-tag a">NR-35 — trabalho em altura</span>
+      <div class="risco-n a">R$&thinsp;6.674</div>
+      <p>multa por trabalhador sem treinamento — a penalidade é por empregado, não por empresa</p>
+    </div>
+    <div class="risco" role="listitem" data-reveal="up" data-delay="2">
+      <span class="risco-tag a">PGR / PCMAT ausente</span>
+      <div class="risco-n a">R$&thinsp;13.348</div>
+      <p>autuação por ausência de PGR ou PCMAT em canteiro com mais de 20 trabalhadores</p>
+    </div>
+    <div class="risco" role="listitem" data-reveal="up" data-delay="3">
+      <span class="risco-tag w">Acidente com terceirizado</span>
+      <div class="risco-n">Ilimitado</div>
+      <p>responsabilidade solidária: você responde como empregador direto mesmo sem vínculo formal</p>
+    </div>
+    <div class="risco" role="listitem" data-reveal="up" data-delay="4">
+      <span class="risco-tag r">Acidente grave ou fatal</span>
+      <div class="risco-n r">Criminal</div>
+      <p>o responsável técnico e o sócio podem responder criminalmente por omissão de segurança</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESSO ══ -->
+<section class="processo" id="como" aria-labelledby="como-h2">
+  <div data-reveal="up">
+    <div class="sec-label sec-label-g">Como funciona</div>
+    <h2 id="como-h2">Blindagem completa<br><em>em três etapas</em></h2>
+  </div>
+  <div class="processo-steps">
+    <div class="step" data-reveal="up" data-delay="1">
+      <div class="step-num" aria-hidden="true">1</div>
+      <h3>Diagnóstico gratuito</h3>
+      <p>Análise completa — documentação, treinamentos, eSocial — com relatório de passivos entregue em 24h. Sem custo, sem compromisso.</p>
+    </div>
+    <div class="step" data-reveal="up" data-delay="2">
+      <div class="step-num" aria-hidden="true">2</div>
+      <h3>Planejamento e implantação</h3>
+      <p>PGR, PCMSO, LTCAT e documentos obrigatórios. Treinamentos NR agendados conforme atividade e risco de cada equipe.</p>
+    </div>
+    <div class="step" data-reveal="up" data-delay="3">
+      <div class="step-num" aria-hidden="true">3</div>
+      <h3>Gestão contínua e defesa</h3>
+      <p>Acompanhamento mensal, controle de prazos, visitas técnicas e defesa perante MTE, MPT e perícias quando necessário.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SETORES ══ -->
+<section class="setores sector-wrapper" id="setores" aria-labelledby="setores-h2">
+  <div data-reveal="up">
+    <div class="sec-label sec-label-g">Setores atendidos</div>
+    <h2 id="setores-h2">Conhecemos os riscos<br><em>do seu setor</em></h2>
+    <p class="sec-sub">Cada setor tem normas, riscos e responsabilidades distintas — atendemos de forma especializada, não genérica.</p>
+  </div>
+  <div class="tab-list" role="tablist" aria-label="Selecionar setor">
+    <button role="tab" aria-selected="true" aria-controls="tab-isp" id="btn-isp">ISP / Provedores</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-obra" id="btn-obra">Construção Civil</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-terc" id="btn-terc">Terceirização</button>
+  </div>
+
+  <div id="tab-isp" role="tabpanel" aria-labelledby="btn-isp">
+    <div class="tab-text" data-reveal="left">
+      <div class="tab-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg></div>
+      <h3>Provedores de Internet — ISPs</h3>
+      <p>Equipes em postes, telhados e espaços confinados com alto risco elétrico e de queda. Nossa especialidade central — entendemos o dia a dia de rede.</p>
+      <ul class="tab-features">
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Treinamento NR-35 — trabalho em altura</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>NR-10 e NR-10 SEP — risco elétrico em rede</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>NR-33 — espaços confinados (caixas de passagem)</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>PGR e controle SST para terceirizados da rede</li>
+      </ul>
+    </div>
+    <div class="tab-vis" data-reveal="right">
+      <div class="tv-row"><div class="tv-n">80%</div><div class="tv-l">dos acidentes em provedores ISP envolvem queda de altura em postes ou telhados</div></div>
+      <div class="tv-row"><div class="tv-n">NR-35</div><div class="tv-l">obrigatória para qualquer trabalho acima de 2 metros — inclui equipes de instalação de fibra</div></div>
+      <div class="tv-row"><div class="tv-n">NR-10 SEP</div><div class="tv-l">exigida para trabalho em redes energizadas — sem isso, a equipe não pode operar legalmente</div></div>
+    </div>
+  </div>
+
+  <div id="tab-obra" role="tabpanel" aria-labelledby="btn-obra" hidden>
+    <div class="tab-text">
+      <div class="tab-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+      <h3>Construção Civil</h3>
+      <p>O setor que lidera o ranking nacional de acidentes. Canteiros com múltiplos subcontratados, andaimes e escavações exigem gestão SST robusta e atualizada.</p>
+      <ul class="tab-features">
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>PCMAT obrigatório — NR-18 para canteiros com +20 trabalhadores</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>NR-35 — queda de andaimes e trabalho em altura</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>NR-12 — segurança em máquinas e equipamentos</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Controle multi-subcontratado e responsabilidade compartilhada</li>
+      </ul>
+    </div>
+    <div class="tab-vis">
+      <div class="tv-row"><div class="tv-n">1º</div><div class="tv-l">setor em acidentes fatais no Brasil — construção lidera o ranking nacional há mais de uma década</div></div>
+      <div class="tv-row"><div class="tv-n">PCMAT</div><div class="tv-l">obrigatório para canteiros com mais de 20 trabalhadores — multa imediata na ausência</div></div>
+      <div class="tv-row"><div class="tv-n">NR-18</div><div class="tv-l">exige implantação completa antes do início das obras, com responsável técnico habilitado</div></div>
+    </div>
+  </div>
+
+  <div id="tab-terc" role="tabpanel" aria-labelledby="btn-terc" hidden>
+    <div class="tab-text">
+      <div class="tab-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="1.8" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <h3>Terceirização de Mão de Obra</h3>
+      <p>Você fornece trabalhadores — mas a responsabilidade solidária por acidentes pode recair sobre você mesmo sem ser o empregador direto. Controlamos isso.</p>
+      <ul class="tab-features">
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Gestão de responsabilidade solidária</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Controle de ASO e treinamentos por trabalhador</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>PGR adaptado à atividade do tomador de serviço</li>
+        <li><svg class="tf-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Gestão de EPI e documentação multi-cliente</li>
+      </ul>
+    </div>
+    <div class="tab-vis">
+      <div class="tv-row"><div class="tv-n">Solidária</div><div class="tv-l">responsabilidade por acidentes: você responde mesmo sem vínculo direto se não comprovar documentação</div></div>
+      <div class="tv-row"><div class="tv-n">Por tomador</div><div class="tv-l">cada cliente exige um PGR adaptado ao risco do local onde o trabalhador vai operar</div></div>
+      <div class="tv-row"><div class="tv-n">eSocial</div><div class="tv-l">eventos SST mal registrados geram autuações automáticas — controlamos todos os envios</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PLANOS ══ -->
+<section class="planos" id="planos" aria-labelledby="planos-h2">
+  <div data-reveal="up">
+    <div class="sec-label sec-label-g">Planos mensais</div>
+    <h2 id="planos-h2">Proteção contínua,<br><em>sem complicação</em></h2>
+    <p class="sec-sub">Gestão ativa dos eventos SST no eSocial inclusa em todos os planos.</p>
+  </div>
+  <div class="planos-grid">
+    <article class="plano" data-reveal="up" data-delay="1">
+      <div class="plano-lbl">Essencial</div>
+      <h3>Conformidade básica</h3>
+      <p class="plano-desc">Para estar em dia com a legislação e evitar multas automáticas no eSocial.</p>
+      <ul class="plano-list" aria-label="Itens do plano Essencial">
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>PGR + PCMSO elaborados e assinados</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>LTCAT e laudos obrigatórios</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Controle de documentos e prazos</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Gestão dos eventos SST no eSocial</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Suporte técnico remoto</li>
+      </ul>
+      <a href="#cta" class="plano-btn">Solicitar proposta</a>
+    </article>
+    <article class="plano dest" data-reveal="up" data-delay="2">
+      <div class="plano-lbl">Mais contratado</div>
+      <h3>Profissional</h3>
+      <p class="plano-desc">Gestão ativa com visitas mensais e equipe certificada.</p>
+      <ul class="plano-list" aria-label="Itens do plano Profissional">
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tudo do Plano Essencial</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Visitas técnicas mensais in loco</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Treinamentos NR-1, NR-35 e NR-10</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Controle de ASO e exames periódicos</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Gestão de EPI e certificados</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Relatórios mensais de conformidade</li>
+      </ul>
+      <a href="#cta" class="plano-btn">Solicitar proposta</a>
+    </article>
+    <article class="plano" data-reveal="up" data-delay="3">
+      <div class="plano-lbl">Premium</div>
+      <h3>Blindagem total</h3>
+      <p class="plano-desc">Documentação, treinamento, investigação e defesa técnica completos.</p>
+      <ul class="plano-list" aria-label="Itens do plano Premium">
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tudo do Plano Profissional</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>NR-10 SEP para equipes de campo</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Investigação técnica de acidentes</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Defesa técnica — MPT e MTE</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Assistência em perícias trabalhistas</li>
+        <li><svg class="p-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Relatórios estratégicos para gestores</li>
+      </ul>
+      <a href="#cta" class="plano-btn">Solicitar proposta</a>
+    </article>
+  </div>
+</section>
+
+<!-- ══ ESPECIALISTA ══ -->
+<section class="especialista" id="especialista" aria-labelledby="esp-h2">
+  <div class="esp-grid">
+    <div data-reveal="left">
+      <div class="esp-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1590274853856-f22d5ee3d228?w=800&q=80" alt="Especialista em segurança do trabalho em campo" width="800" height="430" loading="lazy">
+        <div class="esp-caption">
+          <div class="esp-caption-name">Fundador — Prosafe 360</div>
+          <div class="esp-caption-role">20+ anos em telecom e segurança do trabalho</div>
+        </div>
+      </div>
+    </div>
+    <div class="esp-body" data-reveal="right">
+      <div class="sec-label sec-label-g">Por que a Prosafe 360</div>
+      <h2 id="esp-h2">Não vendemos laudos.<br><em>Vendemos experiência real.</em></h2>
+      <p>A Prosafe 360 foi fundada por quem passou 20 anos na área de telecom — gerenciando equipes de campo, instalando redes e convivendo com os riscos reais do dia a dia de um provedor de internet.</p>
+      <p>Temos experiência direta com acidente grave: investigação, fiscalização, MPT e perícia. Isso muda completamente como enxergamos os riscos — antes de virarem problema.</p>
+      <div class="esp-quote">
+        <p>Experiência prática em acidentes, não só teoria. Atuação preventiva e corretiva — especializado em evitar passivos trabalhistas antes que existam.</p>
+      </div>
+      <ul class="esp-list">
+        <li><svg class="esp-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Treinamentos com casos reais de campo, não slides genéricos</li>
+        <li><svg class="esp-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>NR-10 SEP especializado para equipes de provedores ISP</li>
+        <li><svg class="esp-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Suporte pós-acidente: CAT, interdição, MPT e perícia</li>
+        <li><svg class="esp-chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Atendimento presencial e remoto em todo o Brasil</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VÍDEO DE PROVA SOCIAL ══ -->
+<section class="video-sec" id="video" aria-labelledby="video-h2">
+  <div style="max-width:900px;margin:0 auto">
+    <div data-reveal="up">
+      <div class="sec-label sec-label-w">Prova social em vídeo</div>
+      <h2 id="video-h2" style="color:#fff">Ouça o especialista<br><em>explicar na prática</em></h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.42);margin-bottom:3rem">O fundador da Prosafe 360 explica como a SST especializada protege provedores ISP, construtoras e terceirizadoras — e por que documentação genérica não resolve.</p>
+    </div>
+    <div class="vid-container" id="vid-container" data-reveal="scale" role="region" aria-label="Vídeo de apresentação Prosafe 360">
+      <!-- Thumbnail + play button — substituir pela thumbnail real do vídeo -->
+      <div class="vid-thumb" id="vid-thumb">
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1280&q=80" alt="Assista ao vídeo do fundador da Prosafe 360" width="1280" height="720" loading="lazy">
+        <div class="vid-overlay">
+          <button class="play-btn" id="play-btn" aria-label="Assistir ao vídeo do fundador da Prosafe 360" aria-haspopup="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--forest)" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <div class="vid-meta">
+            <p class="vid-title">Por que SST especializada faz diferença para ISPs, obras e terceirizadoras</p>
+            <p class="vid-dur">Fundador da Prosafe 360 · aprox. 5 min</p>
+          </div>
+        </div>
+      </div>
+      <!-- Iframe carregado ao clicar — substitua SEU_VIDEO_ID pelo ID real do YouTube -->
+      <div class="vid-frame-wrap" id="vid-frame-wrap">
+        <iframe
+          id="vid-frame"
+          src=""
+          title="Vídeo Prosafe 360 — SST especializada"
+          width="100%" height="100%"
+          frameborder="0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+    <!-- Instruções para o dono: substituir SEU_VIDEO_ID no JS abaixo pelo ID real do YouTube -->
+  </div>
+</section>
+
+<!-- ══ DEPOIMENTOS CARROSSEL ══ -->
+<section class="depoimentos" id="depoimentos" aria-labelledby="dep-h2">
+  <div data-reveal="up">
+    <div class="sec-label sec-label-g">Depoimentos</div>
+    <h2 id="dep-h2">O que dizem nossos <em>clientes</em></h2>
+    <p class="sec-sub">ISPs, construtoras e terceirizadoras que regularizaram sua SST com a Prosafe 360.</p>
+  </div>
+  <div class="dep-carousel-wrap" data-reveal="up" data-delay="2">
+    <div class="dep-track" id="dep-track" aria-live="polite">
+
+      <div class="dep-slide" role="group" aria-label="Depoimento 1 de 3">
+        <div class="dep-slide-inner">
+          <div>
+            <p class="dep-quote-text">A Prosafe nos ajudou a regularizar toda a documentação antes de uma fiscalização do MTE. Evitamos uma multa que poderia superar R$ 40 mil. Profissionalismo e atenção total desde o primeiro contato.</p>
+          </div>
+          <div class="dep-qmark" aria-hidden="true">"</div>
+        </div>
+        <div class="dep-author">
+          <div class="dep-av" aria-hidden="true">RC</div>
+          <div>
+            <div class="dep-name">Ricardo Costa</div>
+            <div class="dep-role">Diretor — Provedor ISP, São Paulo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-slide" role="group" aria-label="Depoimento 2 de 3">
+        <div class="dep-slide-inner">
+          <div>
+            <p class="dep-quote-text">Trabalhamos com terceirização e o risco de responsabilidade solidária sempre nos preocupou. A Prosafe montou um sistema de controle SST para todos os nossos clientes. Paz de espírito de verdade.</p>
+          </div>
+          <div class="dep-qmark" aria-hidden="true">"</div>
+        </div>
+        <div class="dep-author">
+          <div class="dep-av" aria-hidden="true">MF</div>
+          <div>
+            <div class="dep-name">Márcia Ferreira</div>
+            <div class="dep-role">Sócia — Empresa de Terceirização, MG</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-slide" role="group" aria-label="Depoimento 3 de 3">
+        <div class="dep-slide-inner">
+          <div>
+            <p class="dep-quote-text">O treinamento NR-10 SEP foi o mais completo que já tivemos. Os exemplos eram exatamente a nossa realidade de provedor. Equipe mais segura e consciente desde então — sem burocracia, sem enrolação.</p>
+          </div>
+          <div class="dep-qmark" aria-hidden="true">"</div>
+        </div>
+        <div class="dep-author">
+          <div class="dep-av" aria-hidden="true">JS</div>
+          <div>
+            <div class="dep-name">João Silva</div>
+            <div class="dep-role">Gerente de Operações — ISP, Paraná</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="dep-controls">
+      <button class="dep-arr" id="dep-prev" aria-label="Depoimento anterior">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-3)" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="dep-dots" role="tablist" aria-label="Navegar entre depoimentos">
+        <button class="dep-dot active" role="tab" aria-selected="true" aria-label="Depoimento 1 de 3"></button>
+        <button class="dep-dot" role="tab" aria-selected="false" aria-label="Depoimento 2 de 3"></button>
+        <button class="dep-dot" role="tab" aria-selected="false" aria-label="Depoimento 3 de 3"></button>
+      </div>
+      <button class="dep-arr" id="dep-next" aria-label="Próximo depoimento">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-3)" stroke-width="2.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVIÇOS ══ -->
+<section class="servicos" id="servicos" aria-labelledby="sv-h2">
+  <div data-reveal="up">
+    <div class="sec-label sec-label-g">Serviços avulsos</div>
+    <h2 id="sv-h2">Regularização pontual<br><em>quando você precisa</em></h2>
+    <p class="sec-sub">Além dos planos mensais, atendimento avulso para regularização urgente e defesa em fiscalizações.</p>
+  </div>
+  <div class="sv-grid">
+    <div class="sv" data-reveal="up" data-delay="1"><div class="sv-n" aria-hidden="true">01</div><div><h3>PGR — Programa de Gerenciamento de Riscos</h3><p>Inventário de riscos e plano de ação conforme NR-01 para provedores, construtoras e terceirizadoras.</p></div></div>
+    <div class="sv" data-reveal="up" data-delay="2"><div class="sv-n" aria-hidden="true">02</div><div><h3>PCMSO e Controle de ASO</h3><p>Programa de controle médico e gestão dos atestados de saúde ocupacional para equipes de campo.</p></div></div>
+    <div class="sv" data-reveal="up" data-delay="1"><div class="sv-n" aria-hidden="true">03</div><div><h3>PCMAT — Construção Civil (NR-18)</h3><p>Obrigatório para canteiros com mais de 20 trabalhadores. Elaboração e implantação completas.</p></div></div>
+    <div class="sv" data-reveal="up" data-delay="2"><div class="sv-n" aria-hidden="true">04</div><div><h3>LTCAT e Laudo de Insalubridade</h3><p>Para exposição a ruído, calor, risco elétrico e agentes químicos em obras e redes de telecom.</p></div></div>
+    <div class="sv" data-reveal="up" data-delay="1"><div class="sv-n" aria-hidden="true">05</div><div><h3>Gestão SST de Terceirizados</h3><p>Controle de documentos, treinamentos e ASOs para trabalhadores em múltiplos tomadores.</p></div></div>
+    <div class="sv" data-reveal="up" data-delay="2"><div class="sv-n" aria-hidden="true">06</div><div><h3>Suporte em Fiscalização e MPT</h3><p>Apoio técnico em acidentes, interdições, TAC e Ministério Público do Trabalho. Todo o Brasil.</p></div></div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq" id="faq" aria-labelledby="faq-h2">
+  <div data-reveal="up">
+    <div class="sec-label sec-label-g">Dúvidas frequentes</div>
+    <h2 id="faq-h2">Perguntas que todo<br><em>cliente faz antes de contratar</em></h2>
+  </div>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+        <span class="faq-q">Quantos funcionários minha empresa precisa ter para ser obrigada ao PGR?</span>
+        <span class="faq-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </button>
+      <div class="faq-body" id="faq-a1" role="region" aria-labelledby="faq-q1">
+        <div class="faq-inner">
+          <p>O <strong>PGR (Programa de Gerenciamento de Riscos)</strong> é obrigatório para toda empresa com ao menos um empregado — independentemente do tamanho. Desde a revisão da NR-01 em 2021, não existe mais isenção por número de funcionários. Microempresas e MEIs com empregados também precisam. A diferença está no nível de complexidade exigido, que é proporcional ao grau de risco das atividades.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+        <span class="faq-q">Como funciona o diagnóstico gratuito?</span>
+        <span class="faq-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </button>
+      <div class="faq-body" id="faq-a2" role="region" aria-labelledby="faq-q2">
+        <div class="faq-inner">
+          <p>Você preenche um breve formulário ou nos contata pelo WhatsApp. Em até 24h um especialista da Prosafe faz a análise da situação atual da sua empresa — documentação existente, atividades de risco, número de trabalhadores e principais exposições. Você recebe um <strong>relatório de passivos SST</strong> gratuito, com os riscos identificados e o que é necessário fazer para regularizar. Sem custo e sem compromisso de contratação.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+        <span class="faq-q">A Prosafe 360 atende provedores de pequeno porte?</span>
+        <span class="faq-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </button>
+      <div class="faq-body" id="faq-a3" role="region" aria-labelledby="faq-q3">
+        <div class="faq-inner">
+          <p>Sim. Boa parte dos nossos clientes são <strong>provedores regionais com 5 a 50 funcionários</strong>. O risco de queda e risco elétrico existe independentemente do tamanho do provedor — uma equipe de instalação com 3 técnicos já precisa de NR-35 e NR-10. Temos planos compatíveis com operações menores, sem custo desnecessário para o porte da empresa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+        <span class="faq-q">O que acontece se minha empresa receber uma fiscalização do MTE?</span>
+        <span class="faq-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </button>
+      <div class="faq-body" id="faq-a4" role="region" aria-labelledby="faq-q4">
+        <div class="faq-inner">
+          <p>Se você for cliente Prosafe, nossa equipe <strong>participa ativamente do processo</strong>: organiza a documentação exigida, orienta o que apresentar, elabora defesa técnica em caso de autuação e acompanha prazos de recurso. Se ainda não for cliente e receber uma fiscalização, entre em contato imediatamente — oferecemos suporte emergencial e avaliamos o que pode ser regularizado antes ou durante o processo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+        <span class="faq-q">Como funciona a gestão de terceirizados com múltiplos clientes?</span>
+        <span class="faq-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </button>
+      <div class="faq-body" id="faq-a5" role="region" aria-labelledby="faq-q5">
+        <div class="faq-inner">
+          <p>Cada tomador de serviço tem riscos diferentes — e o PGR precisa refletir isso. A Prosafe mantém um <strong>controle por trabalhador e por tomador</strong>: quais documentos cada colaborador possui, quando expiram os ASOs e treinamentos, e qual PGR se aplica a cada local de trabalho. Você tem acesso ao painel atualizado a qualquer momento e recebe alertas antes dos vencimentos, eliminando o risco de responsabilidade solidária por documentação vencida.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+        <span class="faq-q">Em quais estados a Prosafe 360 atende presencialmente?</span>
+        <span class="faq-icon" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </button>
+      <div class="faq-body" id="faq-a6" role="region" aria-labelledby="faq-q6">
+        <div class="faq-inner">
+          <p>Atendemos presencialmente em todo o Brasil — com foco no interior e regiões que costumam ser ignoradas por consultorias grandes. Treinamentos, visitas técnicas e inspeções são realizados in loco. Para clientes remotos, toda a gestão documental, suporte técnico e acompanhamento de eSocial é feito de forma digital, com a mesma qualidade de quem está na sua cidade.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section class="cta" id="cta" aria-labelledby="cta-h2">
+  <div class="cta-inner" data-reveal="left">
+    <div class="sec-label sec-label-w">Resposta em até 24 horas</div>
+    <h2 id="cta-h2">Descubra agora onde<br>sua empresa está exposta</h2>
+    <p>Diagnóstico gratuito, sem compromisso. Em 24h você sabe exatamente quais são seus maiores riscos de SST e o que fazer para resolvê-los.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5500000000000" class="btn-white" target="_blank" rel="noopener" aria-label="Falar agora pelo WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--forest)" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp agora
+      </a>
+      <a href="mailto:contato@prosafe360.com.br" class="btn-ghost-w" aria-label="Enviar e-mail para a Prosafe 360">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Enviar e-mail
+      </a>
+    </div>
+    <p class="cta-note">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      100% gratuito · Sem compromisso · Resposta em 24h
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="#" class="footer-logo" aria-label="Prosafe 360 — voltar ao topo">
+    <span class="footer-logo-n">Prosafe</span>
+    <span class="footer-logo-num">&thinsp;360</span>
+  </a>
+  <p>© 2025 · Prosafe 360 Consultoria em Segurança do Trabalho · Todo o Brasil</p>
+  <nav class="footer-links" aria-label="Links rápidos">
+    <a href="#setores">Setores</a>
+    <a href="#planos">Planos</a>
+    <a href="#faq">FAQ</a>
+    <a href="#video">Vídeo</a>
+    <a href="#cta">Contato</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── Hamburger ── */
+  var btn=document.querySelector('.hamburger'),mob=document.getElementById('mob-nav');
+  if(btn&&mob){
+    btn.addEventListener('click',function(){
+      var open=this.getAttribute('aria-expanded')==='true';
+      this.setAttribute('aria-expanded',String(!open));
+      mob.classList.toggle('open',!open);
+      mob.setAttribute('aria-hidden',String(open));
+      document.body.style.overflow=open?'':'hidden';
+    });
+    mob.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        btn.setAttribute('aria-expanded','false');
+        mob.classList.remove('open');
+        mob.setAttribute('aria-hidden','true');
+        document.body.style.overflow='';
+      });
+    });
+  }
+
+  /* ── Scroll Reveal (IntersectionObserver) ── */
+  var revealEls=document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){observer.observe(el)});
+  } else {
+    revealEls.forEach(function(el){el.classList.add('visible')});
+  }
+
+  /* ── Tabs (Setores) ── */
+  document.querySelectorAll('.sector-wrapper [role=tablist]').forEach(function(list){
+    var tabs=list.querySelectorAll('[role=tab]');
+    tabs.forEach(function(tab){
+      tab.addEventListener('click',function(){
+        tabs.forEach(function(t){t.setAttribute('aria-selected','false')});
+        tab.setAttribute('aria-selected','true');
+        var wrapper=list.closest('.sector-wrapper');
+        wrapper.querySelectorAll('[role=tabpanel]').forEach(function(p){
+          p.hidden=(p.id!==tab.getAttribute('aria-controls'));
+        });
+      });
+      tab.addEventListener('keydown',function(e){
+        var idx=Array.from(tabs).indexOf(tab);
+        if(e.key==='ArrowRight'&&idx<tabs.length-1){tabs[idx+1].click();tabs[idx+1].focus()}
+        if(e.key==='ArrowLeft'&&idx>0){tabs[idx-1].click();tabs[idx-1].focus()}
+      });
+    });
+  });
+
+  /* ── Carrossel de Depoimentos ── */
+  var track=document.getElementById('dep-track');
+  var dots=document.querySelectorAll('.dep-dot');
+  var cur=0,total=3,autoTimer;
+
+  function goTo(n){
+    cur=((n%total)+total)%total;
+    track.style.transform='translateX(-'+(cur*100)+'%)';
+    dots.forEach(function(d,i){
+      d.classList.toggle('active',i===cur);
+      d.setAttribute('aria-selected',String(i===cur));
+    });
+  }
+  function resetAuto(){
+    clearInterval(autoTimer);
+    autoTimer=setInterval(function(){goTo(cur+1)},6000);
+  }
+  document.getElementById('dep-prev').addEventListener('click',function(){goTo(cur-1);resetAuto()});
+  document.getElementById('dep-next').addEventListener('click',function(){goTo(cur+1);resetAuto()});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){goTo(i);resetAuto()})});
+  resetAuto();
+
+  // Touch swipe no carrossel
+  var swipeStartX=0;
+  if(track){
+    track.addEventListener('touchstart',function(e){swipeStartX=e.touches[0].clientX},{passive:true});
+    track.addEventListener('touchend',function(e){
+      var diff=swipeStartX-e.changedTouches[0].clientX;
+      if(Math.abs(diff)>48){goTo(cur+(diff>0?1:-1));resetAuto()}
+    },{passive:true});
+    // Pausa no hover
+    track.addEventListener('mouseenter',function(){clearInterval(autoTimer)});
+    track.addEventListener('mouseleave',function(){resetAuto()});
+  }
+
+  /* ── Vídeo embed ── */
+  var playBtn=document.getElementById('play-btn');
+  var vidThumb=document.getElementById('vid-thumb');
+  var vidFrameWrap=document.getElementById('vid-frame-wrap');
+  var vidFrame=document.getElementById('vid-frame');
+  // INSTRUÇÃO: substitua SEU_VIDEO_ID pelo ID real do YouTube (ex: dQw4w9WgXcQ)
+  var VIDEO_ID='SEU_VIDEO_ID';
+  if(playBtn&&vidThumb&&vidFrameWrap&&vidFrame){
+    playBtn.addEventListener('click',function(){
+      vidFrame.src='https://www.youtube.com/embed/'+VIDEO_ID+'?autoplay=1&rel=0';
+      vidThumb.style.display='none';
+      vidFrameWrap.style.display='block';
+    });
+  }
+
+  /* ── FAQ acordeão ── */
+  document.querySelectorAll('.faq-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var expanded=this.getAttribute('aria-expanded')==='true';
+      var bodyId=this.getAttribute('aria-controls');
+      var body=document.getElementById(bodyId);
+      // Fecha todos os outros
+      document.querySelectorAll('.faq-btn').forEach(function(b){
+        b.setAttribute('aria-expanded','false');
+        var bid=b.getAttribute('aria-controls');
+        var bd=document.getElementById(bid);
+        if(bd) bd.classList.remove('open');
+      });
+      // Abre ou fecha o atual
+      if(!expanded){
+        this.setAttribute('aria-expanded','true');
+        if(body) body.classList.add('open');
+      }
+    });
+  });
+
+  /* ── Toast de prova social ── */
+  var toast=document.getElementById('toast');
+  var toastClose=document.getElementById('toast-close');
+  if(toast){
+    setTimeout(function(){toast.classList.add('show')},4500);
+    setTimeout(function(){toast.classList.remove('show')},11000);
+    if(toastClose){
+      toastClose.addEventListener('click',function(){toast.classList.remove('show')});
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
